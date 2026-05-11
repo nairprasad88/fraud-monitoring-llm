@@ -1,0 +1,24 @@
+command:
+  - streamlit
+  - run
+  - streamlit_app.py
+  - --server.port
+  - "8000"
+  - --server.address
+  - "0.0.0.0"
+
+env:
+  - name: SQL_WAREHOUSE_ID
+    value: "0595d1802ec5d832"
+  - name: SERVING_ENDPOINT
+    value: "databricks-claude-sonnet-4"
+
+resources:
+  - name: sql-warehouse
+    sql_warehouse:
+      id: "0595d1802ec5d832"
+      permission: CAN_USE
+  - name: serving-endpoint
+    serving_endpoint:
+      name: "databricks-claude-sonnet-4"
+      permission: CAN_QUERY
